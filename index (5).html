@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b46">
+  <title>Cancer Companion | رفيق رحلة العلاج</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="dashboard">
+        <span class="brand-mark"><span class="brand-cross">✚</span></span>
+        <span><strong>Cancer Companion</strong><small data-i18n="brandSub">رفيق رحلة العلاج</small></span>
+      </a>
+      <div class="side-label" data-i18n="workspace">مساحة المريض</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">⌂</span><span data-i18n="navDashboard">الرئيسية</span></button>
+        <button class="nav-item" data-page="medicines"><span class="nav-icon">✚</span><span data-i18n="navMedicines">مكتبة الأدوية</span></button>
+        <button class="nav-item" data-page="symptoms"><span class="nav-icon">＋</span><span data-i18n="navSymptoms">تسجيل الأعراض</span></button>
+        <button class="nav-item" data-page="journal"><span class="nav-icon">▤</span><span data-i18n="navJournal">السجل الطبي</span></button>
+        <button class="nav-item" data-page="reports"><span class="nav-icon">▧</span><span data-i18n="navReports">التقارير</span></button>
+        <button class="nav-item" data-page="companion"><span class="nav-icon">✧</span><span data-i18n="navAI">المساعد الذكي</span></button>
+        <button class="nav-item" data-page="support"><span class="nav-icon">♡</span><span data-i18n="navSupport">الدعم النفسي</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span>🔒</span><div><b data-i18n="privacyTitle">بياناتك تخصك</b><small data-i18n="privacyText">تُحفظ هذه النسخة التجريبية على جهازك فقط.</small></div></div>
+        <div class="profile"><div class="avatar">م</div><div><b data-i18n="demoUser">مستخدم تجريبي</b><small data-i18n="demoAccount">حساب تجريبي</small></div><span class="more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="menuToggle" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span data-i18n="workspace">مساحة المريض</span><span class="crumb-dot">/</span><b id="pageTitle" data-i18n="navDashboard">الرئيسية</b></div>
+        <div class="top-actions">
+          <span class="today" id="todayLabel"></span>
+          <button class="language-button" id="languageToggle">EN <span>⌄</span></button>
+          <button class="icon-button notification" title="Notifications">♧<i></i></button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="page active" id="page-dashboard">
+          <div class="welcome-row">
+            <div><div class="eyebrow" data-i18n="welcomeBack">أهلًا بك من جديد</div><h1><span data-i18n="hello">مرحبًا،</span> <em data-i18n="patientName">صديقي</em> <span class="wave">✦</span></h1><p data-i18n="welcomeDesc">خطوة صغيرة كل يوم تصنع فرقًا. نحن هنا لمرافقتك.</p></div>
+            <div class="welcome-art"><div class="art-circle">✚</div><span class="art-spark s1">✦</span><span class="art-spark s2">✧</span><span class="art-leaf">⌁</span></div>
+          </div>
+          <div class="notice"><span class="notice-icon">ⓘ</span><div><b data-i18n="medicalNotice">تنبيه طبي مهم</b><p data-i18n="medicalNoticeText">هذا التطبيق للتثقيف والمتابعة فقط، ولا يغني عن استشارة فريقك الطبي. لا تغيّر علاجك أو جرعاتك بناءً على محتواه.</p></div><button class="notice-close" aria-label="Dismiss" id="dismissNotice">×</button></div>
+          <div class="section-heading"><div><h2 data-i18n="overview">نظرة عامة</h2><p data-i18n="overviewSub">ملخص رحلتك خلال الفترة الأخيرة</p></div><button class="text-link" data-go="journal" data-i18n="viewJournal">عرض السجل ←</button></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon teal">✚</span><span class="stat-tag" data-i18n="allTime">الإجمالي</span></div><strong id="totalSymptoms">0</strong><span data-i18n="symptomEntries">تسجيلات الأعراض</span><div class="stat-foot"><span class="tiny-dot"></span><small data-i18n="savedLocally">محفوظة على هذا الجهاز</small></div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon purple">▤</span><span class="stat-tag" data-i18n="latest">الأحدث</span></div><strong class="stat-date" id="lastEntry">—</strong><span data-i18n="lastLog">آخر تسجيل</span><div class="stat-foot"><span class="tiny-dot purple-dot"></span><small id="lastEntryName" data-i18n="noEntries">لا توجد تسجيلات بعد</small></div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon amber">♡</span><span class="stat-tag" data-i18n="wellbeing">العناية بك</span></div><strong data-i18n="daily">يوميًا</strong><span data-i18n="selfCare">خصص وقتًا لنفسك</span><div class="stat-foot"><span class="tiny-dot amber-dot"></span><small data-i18n="youDeserveRest">أنت تستحق الراحة</small></div></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel chart-panel"><div class="panel-heading"><div><h3 data-i18n="symptomTrend">متابعة الأعراض</h3><p data-i18n="symptomTrendSub">متوسط شدة الأعراض في آخر 7 أيام</p></div><span class="mini-pill" data-i18n="last7Days">آخر 7 أيام</span></div><div class="chart-wrap"><canvas id="trendChart" height="190"></canvas><div id="emptyChart" class="empty-chart" data-i18n="chartEmpty">سجّل أعراضك لتظهر المتابعة هنا</div></div></article>
+            <article class="panel activity-panel"><div class="panel-heading"><div><h3 data-i18n="recentActivity">آخر النشاطات</h3><p data-i18n="recentActivitySub">أحدث ما أضفته</p></div><span class="activity-mark">↗</span></div><div id="recentList" class="recent-list"><div class="empty-state" data-i18n="noActivity">لا توجد نشاطات حتى الآن.</div></div><button class="panel-link" data-go="symptoms" data-i18n="addSymptom">+ سجّل عرضًا جديدًا</button></article>
+          </div>
+          <div class="section-heading quick-heading"><div><h2 data-i18n="quickAccess">وصول سريع</h2><p data-i18n="quickSub">الأدوات التي قد تحتاجها اليوم</p></div></div>
+          <div class="quick-grid">
+            <button class="quick-card" data-go="symptoms"><span class="quick-icon qi-teal">＋</span><b data-i18n="logSymptom">تسجيل عرض</b><small data-i18n="logSymptomDesc">وثّق ما تشعر به</small><span class="quick-arrow">↙</span></button>
+            <button class="quick-card" data-go="medicines"><span class="quick-icon qi-blue">✚</span><b data-i18n="exploreMedicine">استكشف الأدوية</b><small data-i18n="exploreMedicineDesc">معلومات دوائية مبسطة</small><span class="quick-arrow">↙</span></button>
+            <button class="quick-card" data-go="reports"><span class="quick-icon qi-purple">▧</span><b data-i18n="prepareReport">جهّز تقريرك</b><small data-i18n="prepareReportDesc">ملخص لمشاركته مع طبيبك</small><span class="quick-arrow">↙</span></button>
+            <button class="quick-card" data-go="support"><span class="quick-icon qi-amber">♡</span><b data-i18n="takeBreath">خذ استراحة</b><small data-i18n="takeBreathDesc">لحظات هدوء واهتمام بنفسك</small><span class="quick-arrow">↙</span></button>
+          </div>
+        </section>
+
+        <section class="page" id="page-symptoms">
+          <div class="page-intro"><div><div class="eyebrow" data-i18n="careTools">أدوات المتابعة</div><h1 data-i18n="symptomTitle">كيف تشعر اليوم؟</h1><p data-i18n="symptomIntro">تسجيل الأعراض يساعدك على تذكّر التفاصيل ومناقشتها مع فريق الرعاية.</p></div><span class="intro-illustration">✚</span></div>
+          <div class="two-column">
+            <article class="panel form-panel"><div class="panel-heading"><div><h3 data-i18n="newEntry">تسجيل جديد</h3><p data-i18n="newEntrySub">أدخل تفاصيل ما تشعر به</p></div><span class="form-step">01</span></div>
+              <form id="symptomForm">
+                <input type="hidden" id="editingId">
+                <label for="symptomName" data-i18n="symptomName">اسم العرض</label><select id="symptomName" required><option value="" data-i18n="chooseSymptom">اختر العرض</option><option value="Fatigue" data-i18n="fatigue">إرهاق</option><option value="Nausea" data-i18n="nausea">غثيان</option><option value="Pain" data-i18n="pain">ألم</option><option value="Loss of appetite" data-i18n="appetite">فقدان الشهية</option><option value="Headache" data-i18n="headache">صداع</option><option value="Sleep difficulty" data-i18n="sleep">صعوبة النوم</option><option value="Other" data-i18n="other">أخرى</option></select>
+                <div class="form-row"><div><label for="symptomDate" data-i18n="date">التاريخ</label><input type="date" id="symptomDate" required></div><div><label for="severity" data-i18n="severity">درجة الشدة</label><select id="severity" required><option value="1">1 — <span data-i18n="mild">خفيف</span></option><option value="2">2 — <span data-i18n="mild">خفيف</span></option><option value="3">3 — <span data-i18n="moderate">متوسط</span></option><option value="4">4 — <span data-i18n="moderate">متوسط</span></option><option value="5">5 — <span data-i18n="moderate">متوسط</span></option><option value="6">6 — <span data-i18n="severe">شديد</span></option><option value="7">7 — <span data-i18n="severe">شديد</span></option><option value="8">8 — <span data-i18n="severe">شديد</span></option><option value="9">9 — <span data-i18n="verySevere">شديد جدًا</span></option><option value="10">10 — <span data-i18n="verySevere">شديد جدًا</span></option></select></div></div>
+                <div class="severity-scale"><span data-i18n="less">أقل</span><div class="scale-track"><i></i></div><span data-i18n="more">أكثر</span></div>
+                <label for="symptomNotes" data-i18n="notes">ملاحظات إضافية</label><textarea id="symptomNotes" rows="4" data-placeholder="notesPlaceholder" placeholder="متى بدأ العرض؟ وهل لاحظت شيئًا مرتبطًا به؟"></textarea>
+                <div class="form-actions"><button class="primary-button" type="submit" id="saveSymptom" data-i18n="saveEntry">حفظ التسجيل <span>←</span></button><button class="secondary-button" type="button" id="cancelEdit" hidden data-i18n="cancel">إلغاء</button></div>
+              </form>
+            </article>
+            <article class="panel guide-panel"><div class="guide-art">♡</div><span class="mini-pill" data-i18n="helpfulTip">نصيحة مفيدة</span><h3 data-i18n="trackingMatters">كل تفصيلة مهمة</h3><p data-i18n="trackingText">حاول تسجيل الأعراض في وقت قريب من حدوثها. أضف أي تفاصيل مثل وقت البداية أو ما جعل العرض أفضل أو أسوأ.</p><div class="guide-divider"></div><div class="guide-point"><span>✓</span><div><b data-i18n="beConsistent">كن منتظمًا</b><small data-i18n="beConsistentDesc">التسجيل المنتظم يساعد على تكوين صورة أوضح.</small></div></div><div class="guide-point"><span>✓</span><div><b data-i18n="beHonest">صف ما تشعر به</b><small data-i18n="beHonestDesc">لا توجد إجابة صحيحة أو خاطئة.</small></div></div><div class="safety-small"><b data-i18n="urgentCare">متى تطلب المساعدة؟</b><p data-i18n="urgentText">إذا ظهر عرض مفاجئ أو شديد أو شعرت أن حالتك تتدهور، تواصل فورًا مع فريقك الطبي أو خدمات الطوارئ المحلية.</p></div></article>
+          </div>
+        </section>
+
+        <section class="page" id="page-journal">
+          <div class="page-intro"><div><div class="eyebrow" data-i18n="careTools">أدوات المتابعة</div><h1 data-i18n="journalTitle">سجل المتابعة الطبي</h1><p data-i18n="journalIntro">كل تسجيلاتك في مكان واحد، لتراجعها وتناقشها مع طبيبك.</p></div><button class="primary-button compact" data-go="symptoms" data-i18n="newRecord">+ تسجيل جديد</button></div>
+          <div class="panel journal-panel"><div class="journal-toolbar"><div><h3 data-i18n="yourEntries">تسجيلاتك</h3><p id="journalCount">0 تسجيلات</p></div><input type="search" id="journalSearch" data-placeholder="searchEntries" placeholder="ابحث في التسجيلات..."></div><div id="journalEntries" class="entry-list"><div class="empty-state">لا توجد تسجيلات بعد.</div></div></div>
+          <article class="panel chart-panel journal-chart"><div class="panel-heading"><div><h3 data-i18n="historyChart">نظرة على شدة الأعراض</h3><p data-i18n="historyChartSub">توزيع درجات الشدة في تسجيلاتك</p></div></div><div class="chart-wrap"><canvas id="historyChart" height="180"></canvas><div id="historyEmpty" class="empty-chart" data-i18n="chartEmpty">سجّل أعراضك لتظهر المتابعة هنا</div></div></article>
+        </section>
+
+        <section class="page" id="page-medicines">
+          <div class="page-intro"><div><div class="eyebrow" data-i18n="learnExplore">تعلّم واستكشف</div><h1 data-i18n="medicineTitle">مكتبة الأدوية</h1><p data-i18n="medicineIntro">معلومات عامة مبسطة تساعدك على فهم المصطلحات ومناقشة الأسئلة مع طبيبك.</p></div><span class="intro-illustration">⚕</span></div>
+          <div class="medicine-search"><span>⌕</span><input id="medicineSearch" type="search" data-placeholder="medicineSearch" placeholder="ابحث بالاسم العلمي أو التجاري أو نوع العلاج..."><span class="search-hint" data-i18n="demoContent">محتوى توضيحي</span></div>
+          <div class="source-banner"><span>ⓘ</span><p data-i18n="medicineDisclaimer">هذه أمثلة تعليمية عامة وليست مرجعًا دوائيًا معتمدًا أو قائمة علاجية. تحقّق من النشرة الرسمية واسأل الصيدلي أو طبيب الأورام عن دوائك تحديدًا.</p></div>
+          <div id="medicineGrid" class="medicine-grid"></div>
+          <div class="source-footer"><b data-i18n="sourcesLabel">مصادر يُنصح بالرجوع إليها عند ربط قاعدة بيانات موثقة:</b><span>National Cancer Institute (NCI)</span><span>MedlinePlus</span><span>FDA Drug Labels</span><small data-i18n="sourceDate">تحتاج بيانات كل دواء إلى توثيق ومراجعة مختص قبل النشر.</small></div>
+        </section>
+
+        <section class="page" id="page-reports">
+          <div class="page-intro"><div><div class="eyebrow" data-i18n="shareCare">شارك فريقك الطبي</div><h1 data-i18n="reportsTitle">تقارير المريض</h1><p data-i18n="reportsIntro">أنشئ ملخصًا واضحًا لتسجيلاتك واصطحبه إلى موعدك القادم.</p></div><span class="intro-illustration">▧</span></div>
+          <div class="report-layout"><article class="panel report-preview"><div class="report-top"><div class="report-logo">✚</div><div><b>Cancer Companion</b><small data-i18n="patientSummary">ملخص متابعة المريض</small></div><span class="report-draft" data-i18n="sampleReport">تقرير تجريبي</span></div><div class="report-meta"><div><small data-i18n="reportDate">تاريخ الإنشاء</small><b id="reportDate"></b></div><div><small data-i18n="recordCount">عدد التسجيلات</small><b id="reportCount">0</b></div></div><h3 data-i18n="symptomDetails">تفاصيل الأعراض</h3><div id="reportTable" class="report-table"></div><div class="report-foot" data-i18n="reportFoot">تم إنشاء هذا الملخص من إدخالات المستخدم. لا يمثل تقييمًا طبيًا أو تشخيصًا.</div></article>
+            <aside class="panel report-actions"><span class="report-action-icon">⇩</span><h3 data-i18n="exportReport">تصدير التقرير</h3><p data-i18n="exportDesc">يمكنك طباعة الملخص أو حفظه بصيغة PDF من نافذة الطباعة.</p><button class="primary-button full" id="printReport" data-i18n="printPdf">طباعة / حفظ PDF</button><button class="secondary-button full" id="shareReport" data-i18n="shareReport">مشاركة الملخص</button><small data-i18n="privacyReport">راجع التقرير قبل مشاركته، فقد يحتوي على معلومات صحية شخصية.</small></aside></div>
+        </section>
+
+        <section class="page" id="page-companion">
+          <div class="page-intro"><div><div class="eyebrow" data-i18n="hereToHelp">أنا هنا للمساعدة</div><h1 data-i18n="aiTitle">رفيقك للتثقيف الصحي</h1><p data-i18n="aiIntro">اسأل عن المصطلحات الصحية أو اطلب شرحًا عامًا بلغة بسيطة.</p></div><span class="intro-illustration">✧</span></div>
+          <div class="chat-layout"><div class="chat-main panel"><div class="chat-head"><div class="bot-avatar">✧</div><div><b data-i18n="companionName">رفيق Cancer Companion</b><small><i class="online-dot"></i><span data-i18n="demoAssistant">مساعد توضيحي تجريبي</span></small></div><span class="chat-safe">🔒</span></div><div class="chat-messages" id="chatMessages"><div class="chat-message bot"><span class="message-avatar">✧</span><div><p data-i18n="botWelcome">أهلًا بك. يمكنني مساعدتك في فهم المصطلحات الطبية وتقديم معلومات تثقيفية عامة. ما الذي تود معرفته؟</p><small data-i18n="now">الآن</small></div></div></div><div class="suggestion-row"><button data-prompt="ما معنى العلاج الكيميائي؟" data-prompt-en="What does chemotherapy mean?">ما معنى العلاج الكيميائي؟</button><button data-prompt="ما المقصود بالآثار الجانبية؟" data-prompt-en="What are side effects?">ما المقصود بالآثار الجانبية؟</button><button data-prompt="كيف أستعد لموعد الطبيب؟" data-prompt-en="How can I prepare for my appointment?">كيف أستعد لموعد الطبيب؟</button></div><form id="chatForm" class="chat-input"><input id="chatInput" data-placeholder="chatPlaceholder" placeholder="اكتب سؤالك هنا..." autocomplete="off"><button type="submit" aria-label="Send">➤</button></form><div class="chat-disclaimer" data-i18n="chatDisclaimer">نسخة تجريبية: الردود إرشادية ثابتة وليست ناتجة عن نموذج ذكاء اصطناعي متصل. لا تشخّص ولا تقترح علاجًا.</div></div><aside class="panel chat-side"><div class="chat-side-icon">ⓘ</div><h3 data-i18n="safeSpace">مساحة آمنة للتعلّم</h3><p data-i18n="safeSpaceText">نساعدك على فهم المعلومات، مع احترام دور الطبيب وفريق الرعاية في القرارات الطبية.</p><div class="side-rule"></div><b data-i18n="assistantCan">يمكنني مساعدتك في</b><ul><li data-i18n="can1">شرح المصطلحات الطبية العامة</li><li data-i18n="can2">تجهيز أسئلة لموعد الطبيب</li><li data-i18n="can3">فهم معلومات تثقيفية عامة</li></ul><div class="red-flag"><b data-i18n="notForEmergencies">ليس للطوارئ</b><small data-i18n="emergencyText">إذا كنت تعاني أعراضًا خطيرة أو متدهورة، اطلب المساعدة الطبية العاجلة.</small></div></aside></div>
+        </section>
+
+        <section class="page" id="page-support">
+          <div class="page-intro"><div><div class="eyebrow" data-i18n="yourWellbeing">اهتمامك بنفسك مهم</div><h1 data-i18n="supportTitle">مساحة من الهدوء</h1><p data-i18n="supportIntro">امنح نفسك لحظة للتنفس والتعبير عمّا بداخلك. لا بأس أن تطلب الدعم.</p></div><span class="intro-illustration heart-intro">♡</span></div>
+          <div class="support-grid"><article class="panel encouragement"><div class="quote-mark">“</div><span class="mini-pill" data-i18n="dailyMessage">رسالة اليوم</span><h2 data-i18n="encouragement">ليس عليك أن تكون قويًا طوال الوقت.</h2><p data-i18n="encouragementText">خذ الأمور خطوة بخطوة. مشاعرك مهمة، وطلب المساندة علامة شجاعة.</p><div class="quote-author" data-i18n="fromCompanion">— من رفيقك</div><button class="secondary-button" id="newQuote" data-i18n="anotherMessage">رسالة أخرى ↻</button></article>
+            <article class="panel breathing"><div class="panel-heading"><div><h3 data-i18n="breathingExercise">تمرين تنفّس هادئ</h3><p data-i18n="breathingSub">دقيقة واحدة لنفسك</p></div><span class="breath-icon">◌</span></div><div class="breath-stage"><div class="breath-circle" id="breathCircle"><span id="breathText" data-i18n="ready">مستعد؟</span></div></div><p class="breath-instruction" id="breathInstruction" data-i18n="breathPrompt">اجلس براحة، وخذ نفسًا لطيفًا دون إجهاد.</p><button class="primary-button full" id="breathStart" data-i18n="startExercise">ابدأ التمرين</button><small data-i18n="breathCaution">توقف إذا شعرت بدوار أو عدم ارتياح. لا تحبس أنفاسك.</small></article>
+            <article class="panel feelings"><div class="panel-heading"><div><h3 data-i18n="feelingsJournal">مساحة لمشاعرك</h3><p data-i18n="feelingsSub">اكتب ما يدور في ذهنك، لنفسك فقط</p></div><span class="feeling-icon">♡</span></div><div class="mood-row"><span data-i18n="todayMood">كيف تشعر اليوم؟</span><div class="mood-options" id="moodOptions"><button data-mood="😊" aria-label="Happy">😊</button><button data-mood="😐" aria-label="Okay">😐</button><button data-mood="😔" aria-label="Sad">😔</button><button data-mood="😟" aria-label="Worried">😟</button><button data-mood="😴" aria-label="Tired">😴</button></div></div><textarea id="feelingText" rows="4" data-placeholder="feelingPlaceholder" placeholder="اكتب بحرية..."></textarea><button class="primary-button full" id="saveFeeling" data-i18n="saveReflection">حفظ خاطرتي</button><small data-i18n="feelingPrivacy">تُحفظ الخاطرة محليًا على هذا الجهاز.</small></article></div>
+          <div class="support-footer"><span>♡</span><p data-i18n="supportFooter">إذا شعرت بثقل نفسي مستمر، تحدث مع شخص تثق به أو اطلب دعم مختص نفسي ضمن فريق رعايتك.</p></div>
+        </section>
+        <footer class="app-footer"><span>© 2026 Cancer Companion</span><span data-i18n="footerText">صُمم ليكون رفيقًا داعمًا، وليس بديلًا عن الرعاية الطبية.</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
